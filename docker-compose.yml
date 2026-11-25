@@ -1,0 +1,21 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: homie-store-backend
+    restart: unless-stopped
+    environment:
+      AWS_DEFAULT_REGION: ap-south-1
+      AWS_REGION: ap-south-1
+    expose:
+      - "5000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: homie-store-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"

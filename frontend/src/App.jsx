@@ -16,7 +16,7 @@ import {
 import localProducts from "./data/products";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:5000/api/products";
+const API_URL = "/api/products";
 const PAGE_SIZE = 20;
 
 const originalProducts = new Map(
